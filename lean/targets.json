@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001330-6C8E-pronko-2025-fredkin-noncyclic-annihilation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge3$ and take the spin basis $\\lvert\\uparrow\\rangle,\\lvert\\downarrow\\rangle$ of $\\mathbb C^2$. The state space is $(\\mathbb C^2)^{\\otimes N}$. In this ordered basis let\n$$\n\\sigma^+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\qquad\n\\sigma^-=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix},\\qquad\n\\sigma^z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nn_\\uparrow=\\tfrac12(I_2+\\sigma^z),\\quad n_\\downarrow=\\tfrac12(I_2-\\sigma^z).\n$$\nA site subscript places an operator on that tensor factor and acts as the identity elsewhere. Number the sites from $1$ to $N$ with indices read modulo $N$. Let $P_{j,j+1}$ exchange the indicated factors and put $\\Pi_{j,j+1}=\\tfrac12(I-P_{j,j+1})$. Define the Hamiltonian and cyclic translation by\n$$\nH=\\sum_{j=1}^{N}\\bigl(n_{\\uparrow,j}\\Pi_{j+1,j+2}+\\Pi_{j,j+1}n_{\\downarrow,j+2}\\bigr),\\qquad\nC=P_{1,2}P_{2,3}\\cdots P_{N-1,N}.\n$$\nFor $\\varepsilon\\in\\{1,-1\\}$ let\n$$\n\\Sigma^\\varepsilon=\\sum_{\\substack{r_1,\\ldots,r_N\\in\\{-1,0,1\\}\\\\\\sum_i r_i=\\varepsilon}}\n\\sigma_1^{r_1}\\cdots\\sigma_N^{r_N},\n\\qquad\n\\sigma_i^0=I,\\quad \\sigma_i^{1}=\\sigma_i^+,\\quad \\sigma_i^{-1}=\\sigma_i^-.\n$$\nFor every nonzero $\\psi$ and all $E,c\\in\\mathbb C$ with $H\\psi=E\\psi$, $C\\psi=c\\psi$, and $c\\ne1$, prove that $\\Sigma^1\\psi=0$ and $\\Sigma^{-1}\\psi=0$.",
+          "title": "Pronko’s Conjecture 1 on annihilation in nontrivial translation sectors of the periodic Fredkin chain",
+          "value": "The conjecture confines the action of the two nonlocal spin-changing operators to the translation-invariant sector of the periodic Fredkin chain."
+        },
+        "zh": {
+          "statement": "设 $N\\ge3$，取 $\\mathbb C^2$ 的有序自旋基 $\\lvert\\uparrow\\rangle,\\lvert\\downarrow\\rangle$，态空间为 $(\\mathbb C^2)^{\\otimes N}$。在该基下令\n$$\n\\sigma^+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\qquad\n\\sigma^-=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix},\\qquad\n\\sigma^z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nn_\\uparrow=\\tfrac12(I_2+\\sigma^z),\\quad n_\\downarrow=\\tfrac12(I_2-\\sigma^z).\n$$\n带格点下标的算子作用在相应张量因子上，在其余因子上取恒等。格点从 $1$ 到 $N$ 编号，下标按模 $N$ 理解。令 $P_{j,j+1}$ 交换所示的两个因子，记 $\\Pi_{j,j+1}=\\tfrac12(I-P_{j,j+1})$。定义哈密顿量及循环平移\n$$\nH=\\sum_{j=1}^{N}\\bigl(n_{\\uparrow,j}\\Pi_{j+1,j+2}+\\Pi_{j,j+1}n_{\\downarrow,j+2}\\bigr),\\qquad\nC=P_{1,2}P_{2,3}\\cdots P_{N-1,N}.\n$$\n对 $\\varepsilon\\in\\{1,-1\\}$ 定义\n$$\n\\Sigma^\\varepsilon=\\sum_{\\substack{r_1,\\ldots,r_N\\in\\{-1,0,1\\}\\\\\\sum_i r_i=\\varepsilon}}\n\\sigma_1^{r_1}\\cdots\\sigma_N^{r_N},\n\\qquad\n\\sigma_i^0=I,\\quad \\sigma_i^{1}=\\sigma_i^+,\\quad \\sigma_i^{-1}=\\sigma_i^-.\n$$\n证明对任意非零态 $\\psi$ 及任意 $E,c\\in\\mathbb C$，若 $H\\psi=E\\psi$、$C\\psi=c\\psi$ 且 $c\\ne1$，则 $\\Sigma^1\\psi=0$ 且 $\\Sigma^{-1}\\psi=0$。",
+          "title": "Pronko 关于周期 Fredkin 链非平凡平移扇区的湮灭猜想（猜想 1）",
+          "value": "该猜想将周期 Fredkin 链中两个非局域自旋升降算子的作用限制在平移不变扇区。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei G. Pronko"
+        ],
+        "locator": "§3.1, Conjecture 1, p. 7 of arXiv:2507.18291v2. Definitions in §2.1, pp. 3–4, and Eq. (3.1), pp. 6–7.",
+        "path": "README.md",
+        "prior_credit": "Pronko posed Conjecture 1 and gave the even-chain example in §3.1. TrureTuring gives a general written proof via invariance of spin weight under site permutations and formalizes it in Lean at the cited commit.",
+        "revision": "33e22931ea7bfe289ff217cc7b2896db90250c8a",
+        "sha256": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da"
+      },
+      "state": "preparing",
+      "target_digest": "b78195cfd65f995d8c2a8d5647cd9b694a2cdf12ec476cc31aa87fc412bbaf8b"
+    }
+  }
 }

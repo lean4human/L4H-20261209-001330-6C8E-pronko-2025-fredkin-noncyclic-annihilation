@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+      "clause": "state-space",
+      "conclusion": "The assertion applies throughout the state space in both parities.",
+      "definitions": "Fin N → Fin 2 indexes the tensor product basis of (ℂ²)⊗N. The values 0 and 1 denote the printed up and down basis vectors.",
+      "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+      "hypotheses": "Periodic chain with three distinct sites in each local interaction.",
+      "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+      "quantifiers": "Every natural chain length N at least three and every nonzero complex state.",
+      "scope_and_credit": "Pronko §2.1 (2.1) and §3.1, Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+      "clause": "local-operators",
+      "conclusion": "All one-site operators have their source matrices and tensor actions.",
+      "definitions": "sigmaPlus, sigmaMinus, sigmaZ and nUp/nDown give exactly the five matrices printed on p. 3. tensor forms their Kronecker product by entrywise multiplication across sites; site uses identity outside the named factor.",
+      "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+      "hypotheses": "Ordered basis up then down, column-vector action over ℂ.",
+      "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+      "quantifiers": "All sites and spin configurations in the product basis.",
+      "scope_and_credit": "Pronko §2.1, p. 3, including the spin projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+      "clause": "hamiltonian-and-translation",
+      "conclusion": "The Hamiltonian and cyclic translation agree with the printed operators, after shifting site labels down by one.",
+      "definitions": "P is the permutation matrix of the adjacent swap on the spin configurations, Pi is (I−P)/2, finRotate increments modulo N, F is (2.2), H is (2.3). C is List.finRange N with its final index dropped, mapped to P and multiplied in the printed order.",
+      "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+      "hypotheses": "Periodic site indices, with distinct j, j+1, j+2.",
+      "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+      "quantifiers": "H sums over every site; C is an ordered product of N−1 adjacent exchanges.",
+      "scope_and_credit": "Pronko §2.1 pp. 3–4, equations (2.2), (2.3) and the displayed C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+      "clause": "nonlocal-operators",
+      "conclusion": "Sigma N 1 and Sigma N (−1) implement Σ⁺ and Σ⁻.",
+      "definitions": "Fin 3 encodes −1, 0, 1 via r+1; sigmaPow maps these three labels to σ⁻, I, σ⁺. The product of site operators is their Kronecker product since each acts on a distinct factor.",
+      "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+      "hypotheses": "Both operators use the literal coefficient-one constrained sum of Eq. (3.1).",
+      "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+      "quantifiers": "All N-tuples of exponents in {−1,0,1} whose sum equals ε, with ε equal to 1 or −1 in the goal.",
+      "scope_and_credit": "Pronko Theorem 2, Eq. (3.1), pp. 6–7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+      "clause": "joint-eigenstate-annihilation",
+      "conclusion": "Both raising and lowering operators annihilate the state, with no restriction on energy or spin sector.",
+      "definitions": "mulVec is the action on column-vector coordinates, • is complex scalar multiplication, and 0 is the zero vector.",
+      "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+      "hypotheses": "The paper states that C commutes with H and uses its eigenvalue to label Hamiltonian eigenstates. The non-cyclic sector has c ≠ 1.",
+      "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+      "quantifiers": "Every nonzero state and complex E,c with both eigenvector equations and c ≠ 1.",
+      "scope_and_credit": "Pronko Conjecture 1, p. 7, and §5 p. 12. The fixed TrureTuring theorem proves both signs using shift absorption.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f32d132be95762f553fa1c50038e7dc5aad96310e79b57dd87c5d4235dd152d",
+  "repository": "lean4human/L4H-20261209-001330-6C8E-pronko-2025-fredkin-noncyclic-annihilation",
+  "reviewer_operation": "site-review-tCnPGsBkn89bF_KcD22BINEZ0ppqpytVIVkcsy4NlHI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full fixed arXiv v2 PDF and matching HTML provide the source sentence, the definitions, and the conclusion confirming the conjecture remains open there. Both signs of Eq. (3.1) are included, with all energies and both chain parities. N ≥ 3 makes the three-neighbor interaction convention explicit. The related conjectures about anti-adjoint expansion, Lie algebra, central element, its coefficients, Ξ commutation, and the spin-1 Motzkin analogue are distinct. The frozen manuscript and registered Lean file agree with the original publication request. The journal metadata confirms the same title and author; the exact statement is checked in arXiv v2.",
+  "source_digest": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da",
+  "target_id": "proposition"
+}

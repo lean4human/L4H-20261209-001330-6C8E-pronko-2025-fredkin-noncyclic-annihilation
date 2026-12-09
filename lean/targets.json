@@ -24,6 +24,30 @@
           "value": "该猜想将周期 Fredkin 链中两个非局域自旋升降算子的作用限制在平移不变扇区。"
         }
       },
+      "review": {
+        "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+        "correspondence": {
+          "conclusion": "Σ⁺ψ = 0 and Σ⁻ψ = 0 for every admissible state.",
+          "correspondence": "The spin configurations index the tensor basis, site operators are Kronecker products, and adjacent exchanges give the ordered shift. The exact constrained exponent sum and both equalities reproduce the conjecture. The independently checked fixed theorem proves the same proposition by definitional equality.",
+          "definitions": "Section 2.1 defines the spin basis, local matrices and projectors, the three-site interaction, periodic Hamiltonian and ordered cyclic shift. Equation (3.1) defines both nonlocal operators. The target implements these via exact matrix entries and finite sums.",
+          "hypotheses": "N ≥ 3 in the three-distinct-site convention, ψ ≠ 0, Hψ = Eψ, Cψ = cψ, c ≠ 1, complex scalars.",
+          "reviewer": "site-review-tCnPGsBkn89bF_KcD22BINEZ0ppqpytVIVkcsy4NlHI",
+          "scope": "Andrei G. Pronko, arXiv:2507.18291v2, §3.1 Conjecture 1, printed p. 7, with §2.1 and Eq. (3.1).",
+          "source_statement": "“The operators Σ± annihilate all non-cyclic invariant (C ≠ 1) eigenstates of the Hamiltonian.” §3.1 Conjecture 1, arXiv:2507.18291v2, printed p. 7. https://arxiv.org/html/2507.18291v2#Thmconjecture1"
+        },
+        "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+        "domains": "Every periodic spin-1/2 chain of length N ≥ 3 over ℂ, with all common H and C eigenvectors of translation eigenvalue different from 1.",
+        "evidence": {
+          "audit_sha256": "6968909a40e85da4e5ea504f4618d7d569cc468654799a74e28a4bb125bad062",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f32d132be95762f553fa1c50038e7dc5aad96310e79b57dd87c5d4235dd152d"
+        },
+        "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+        "preparer": "site-publication-33e22931ea7bfe289ff217cc7b2896db90250c8a",
+        "reviewer": "site-review-tCnPGsBkn89bF_KcD22BINEZ0ppqpytVIVkcsy4NlHI",
+        "source_sha256": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da",
+        "target_digest": "b78195cfd65f995d8c2a8d5647cd9b694a2cdf12ec476cc31aa87fc412bbaf8b"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "33e22931ea7bfe289ff217cc7b2896db90250c8a",
         "sha256": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b78195cfd65f995d8c2a8d5647cd9b694a2cdf12ec476cc31aa87fc412bbaf8b"
     }
   }

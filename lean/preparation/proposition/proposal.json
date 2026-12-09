@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge3$ and take the spin basis $\\lvert\\uparrow\\rangle,\\lvert\\downarrow\\rangle$ of $\\mathbb C^2$. The state space is $(\\mathbb C^2)^{\\otimes N}$.",
+      "id": "state-space",
+      "lean_fragment": "∀ N : ℕ, 3 ≤ N → ∀ ψ : (Fin N → Fin 2) → ℂ, ψ ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma^+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\qquad\n\\sigma^-=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix},\\qquad\n\\sigma^z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nn_\\uparrow=\\tfrac12(I_2+\\sigma^z),\\quad n_\\downarrow=\\tfrac12(I_2-\\sigma^z).",
+      "id": "local-operators",
+      "lean_fragment": "fun y x => ∏ i, f i (y i) (x i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H=\\sum_{j=1}^{N}\\bigl(n_{\\uparrow,j}\\Pi_{j+1,j+2}+\\Pi_{j,j+1}n_{\\downarrow,j+2}\\bigr),\\qquad\nC=P_{1,2}P_{2,3}\\cdots P_{N-1,N}.",
+      "id": "hamiltonian-and-translation",
+      "lean_fragment": "PronkoFredkin.site N j PronkoFredkin.nUp * PronkoFredkin.Pi N (finRotate N j) +\n    PronkoFredkin.Pi N j * PronkoFredkin.site N (finRotate N (finRotate N j)) PronkoFredkin.nDown",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Sigma^\\varepsilon=\\sum_{\\substack{r_1,\\ldots,r_N\\in\\{-1,0,1\\}\\\\\\sum_i r_i=\\varepsilon}}\n\\sigma_1^{r_1}\\cdots\\sigma_N^{r_N},",
+      "id": "nonlocal-operators",
+      "lean_fragment": "∑ r ∈ (Finset.univ : Finset (Fin N → Fin 3)).filter\n      (fun r => (∑ i, (((r i : ℕ) : ℤ) - 1)) = ε),\n    PronkoFredkin.tensor N fun i => PronkoFredkin.sigmaPow (r i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonzero $\\psi$ and all $E,c\\in\\mathbb C$ with $H\\psi=E\\psi$, $C\\psi=c\\psi$, and $c\\ne1$, prove that $\\Sigma^1\\psi=0$ and $\\Sigma^{-1}\\psi=0$.",
+      "id": "joint-eigenstate-annihilation",
+      "lean_fragment": "(PronkoFredkin.H N).mulVec ψ = E • ψ → (PronkoFredkin.C N).mulVec ψ = c • ψ → c ≠ 1 →\n      (PronkoFredkin.Sigma N 1).mulVec ψ = 0 ∧ (PronkoFredkin.Sigma N (-1)).mulVec ψ = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33e22931ea7bfe289ff217cc7b2896db90250c8a",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the original spin matrices, three-site Hamiltonian, cyclic shift and the constrained tensor-product sums on the complex spin-configuration state space. It asks for both annihilation identities on every simultaneous eigenstate in a nontrivial translation sector.",
+      "credit": "Andrei G. Pronko posed Conjecture 1 in Symmetries of the periodic Fredkin chain, arXiv:2507.18291v2, §3.1 p. 7, with an even-chain example. Section 5 expressly leaves its proof open. TrureTuring supplies the general written proof and Lean result at dd06a8dfa44d985b88bc969d27ca6029e9092e9c.",
+      "motivation": "This conjecture confines the nonlocal raising and lowering operators to the translation-invariant sector of a periodic Fredkin chain.",
+      "statement": "Let $N\\ge3$ and take the spin basis $\\lvert\\uparrow\\rangle,\\lvert\\downarrow\\rangle$ of $\\mathbb C^2$. The state space is $(\\mathbb C^2)^{\\otimes N}$. In this ordered basis let\n$$\n\\sigma^+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\qquad\n\\sigma^-=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix},\\qquad\n\\sigma^z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nn_\\uparrow=\\tfrac12(I_2+\\sigma^z),\\quad n_\\downarrow=\\tfrac12(I_2-\\sigma^z).\n$$\nA site subscript places an operator on that tensor factor and acts as the identity elsewhere. Number the sites from $1$ to $N$ with indices read modulo $N$. Let $P_{j,j+1}$ exchange the indicated factors and put $\\Pi_{j,j+1}=\\tfrac12(I-P_{j,j+1})$. Define the Hamiltonian and cyclic translation by\n$$\nH=\\sum_{j=1}^{N}\\bigl(n_{\\uparrow,j}\\Pi_{j+1,j+2}+\\Pi_{j,j+1}n_{\\downarrow,j+2}\\bigr),\\qquad\nC=P_{1,2}P_{2,3}\\cdots P_{N-1,N}.\n$$\nFor $\\varepsilon\\in\\{1,-1\\}$ let\n$$\n\\Sigma^\\varepsilon=\\sum_{\\substack{r_1,\\ldots,r_N\\in\\{-1,0,1\\}\\\\\\sum_i r_i=\\varepsilon}}\n\\sigma_1^{r_1}\\cdots\\sigma_N^{r_N},\n\\qquad\n\\sigma_i^0=I,\\quad \\sigma_i^{1}=\\sigma_i^+,\\quad \\sigma_i^{-1}=\\sigma_i^-.\n$$\nFor every nonzero $\\psi$ and all $E,c\\in\\mathbb C$ with $H\\psi=E\\psi$, $C\\psi=c\\psi$, and $c\\ne1$, prove that $\\Sigma^1\\psi=0$ and $\\Sigma^{-1}\\psi=0$.",
+      "title": "Pronko’s Conjecture 1 on annihilation in nontrivial translation sectors of the periodic Fredkin chain"
+    },
+    "zh": {
+      "contribution": "Lean 目标以复数自旋构型向量表示原文的自旋矩阵、三格点哈密顿量、循环平移及受限张量积求和，要求每个非平凡平移扇区的共同本征态满足两条湮灭等式。",
+      "credit": "Andrei G. Pronko 在 arXiv:2507.18291v2 第 3.1 节第 7 页提出猜想 1，并给出偶数链特例。第 5 节说明其证明仍未解决。TrureTuring 在固定提交 dd06a8dfa44d985b88bc969d27ca6029e9092e9c 给出书面证明及 Lean 定理。",
+      "motivation": "该猜想刻画周期 Fredkin 链中非局域升降算子在非平凡平移扇区的湮灭性质。",
+      "statement": "设 $N\\ge3$，取 $\\mathbb C^2$ 的有序自旋基 $\\lvert\\uparrow\\rangle,\\lvert\\downarrow\\rangle$，态空间为 $(\\mathbb C^2)^{\\otimes N}$。在该基下令\n$$\n\\sigma^+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\qquad\n\\sigma^-=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix},\\qquad\n\\sigma^z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nn_\\uparrow=\\tfrac12(I_2+\\sigma^z),\\quad n_\\downarrow=\\tfrac12(I_2-\\sigma^z).\n$$\n带格点下标的算子作用在相应张量因子上，在其余因子上取恒等。格点从 $1$ 到 $N$ 编号，下标按模 $N$ 理解。令 $P_{j,j+1}$ 交换所示的两个因子，记 $\\Pi_{j,j+1}=\\tfrac12(I-P_{j,j+1})$。定义哈密顿量及循环平移\n$$\nH=\\sum_{j=1}^{N}\\bigl(n_{\\uparrow,j}\\Pi_{j+1,j+2}+\\Pi_{j,j+1}n_{\\downarrow,j+2}\\bigr),\\qquad\nC=P_{1,2}P_{2,3}\\cdots P_{N-1,N}.\n$$\n对 $\\varepsilon\\in\\{1,-1\\}$ 定义\n$$\n\\Sigma^\\varepsilon=\\sum_{\\substack{r_1,\\ldots,r_N\\in\\{-1,0,1\\}\\\\\\sum_i r_i=\\varepsilon}}\n\\sigma_1^{r_1}\\cdots\\sigma_N^{r_N},\n\\qquad\n\\sigma_i^0=I,\\quad \\sigma_i^{1}=\\sigma_i^+,\\quad \\sigma_i^{-1}=\\sigma_i^-.\n$$\n证明对任意非零态 $\\psi$ 及任意 $E,c\\in\\mathbb C$，若 $H\\psi=E\\psi$、$C\\psi=c\\psi$ 且 $c\\ne1$，则 $\\Sigma^1\\psi=0$ 且 $\\Sigma^{-1}\\psi=0$。",
+      "title": "Pronko 关于周期 Fredkin 链非平凡平移扇区的湮灭猜想（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001330-6C8E-pronko-2025-fredkin-noncyclic-annihilation",
+  "review_scope": {
+    "boundary_cases": "The local density (2.2) uses three neighboring distinct sites, hence N ≥ 3 in this registration. Both parities and all such lengths are covered. The conjecture sentence itself has no explicit lower bound.",
+    "correspondence": {
+      "conclusion": "Σ⁺ψ = 0 and Σ⁻ψ = 0 for every admissible state.",
+      "correspondence": "The spin configurations index the tensor basis, site operators are Kronecker products, and adjacent exchanges give the ordered shift. The exact constrained exponent sum and both equalities reproduce the conjecture. The independently checked fixed theorem proves the same proposition by definitional equality.",
+      "definitions": "Section 2.1 defines the spin basis, local matrices and projectors, the three-site interaction, periodic Hamiltonian and ordered cyclic shift. Equation (3.1) defines both nonlocal operators. The target implements these via exact matrix entries and finite sums.",
+      "hypotheses": "N ≥ 3 in the three-distinct-site convention, ψ ≠ 0, Hψ = Eψ, Cψ = cψ, c ≠ 1, complex scalars.",
+      "reviewer": "site-review-tCnPGsBkn89bF_KcD22BINEZ0ppqpytVIVkcsy4NlHI",
+      "scope": "Andrei G. Pronko, arXiv:2507.18291v2, §3.1 Conjecture 1, printed p. 7, with §2.1 and Eq. (3.1).",
+      "source_statement": "“The operators Σ± annihilate all non-cyclic invariant (C ≠ 1) eigenstates of the Hamiltonian.” §3.1 Conjecture 1, arXiv:2507.18291v2, printed p. 7. https://arxiv.org/html/2507.18291v2#Thmconjecture1"
+    },
+    "dependencies": "Mathlib finite types, complex matrices, matrix multiplication and mulVec, finite products and sums, and finRotate.",
+    "domains": "Every periodic spin-1/2 chain of length N ≥ 3 over ℂ, with all common H and C eigenvectors of translation eigenvalue different from 1.",
+    "nonvacuity": "The paper exhibits an even-chain ground state v₀⁻ with C eigenvalue −1. The fixed upstream source independently constructs a nonzero common eigenvector for N = 4, E = 0, c = −1.",
+    "preparer": "site-publication-33e22931ea7bfe289ff217cc7b2896db90250c8a",
+    "reviewer": "site-review-tCnPGsBkn89bF_KcD22BINEZ0ppqpytVIVkcsy4NlHI",
+    "source_sha256": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da",
+    "target_digest": "b78195cfd65f995d8c2a8d5647cd9b694a2cdf12ec476cc31aa87fc412bbaf8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei G. Pronko"
+    ],
+    "locator": "§3.1, Conjecture 1, p. 7 of arXiv:2507.18291v2. Definitions in §2.1, pp. 3–4, and Eq. (3.1), pp. 6–7.",
+    "path": "README.md",
+    "prior_credit": "Pronko posed Conjecture 1 and gave the even-chain example in §3.1. TrureTuring gives a general written proof via invariance of spin weight under site permutations and formalizes it in Lean at the cited commit.",
+    "revision": "33e22931ea7bfe289ff217cc7b2896db90250c8a",
+    "sha256": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da"
+  },
+  "source_digest": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da",
+  "sources": {
+    "README.md": {
+      "sha256": "ea6dc5808d3f2653538b559756ef7c29db732c357481d5e946f5df4e210941da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n/-- `σ^+ = [[0,1],[0,0]]` (printed page 3), on the basis `0 = |↑⟩`, `1 = |↓⟩`. -/\ndef PronkoFredkin.sigmaPlus : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 0, 0]\n\n/-- `σ^- = [[0,0],[1,0]]`. -/\ndef PronkoFredkin.sigmaMinus : Matrix (Fin 2) (Fin 2) ℂ := !![0, 0; 1, 0]\n\n/-- Pauli Z in the same basis. -/\ndef PronkoFredkin.sigmaZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\n/-- `n↑ = ½(1 + σ^z)`. -/\nnoncomputable def PronkoFredkin.nUp : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 + PronkoFredkin.sigmaZ)\n\n/-- `n↓ = ½(1 − σ^z)`. -/\nnoncomputable def PronkoFredkin.nDown : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 - PronkoFredkin.sigmaZ)\n\n/-- The Kronecker product `f 0 ⊗ ⋯ ⊗ f (N−1)` on `(ℂ²)^{⊗N}`, indexed by site\nconfigurations `Fin N → Fin 2`. -/\ndef PronkoFredkin.tensor (N : ℕ) (f : Fin N → Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  fun y x => ∏ i, f i (y i) (x i)\n\n/-- `A_j`: the one-site operator `A` acting in the `j`th factor, identity elsewhere. -/\ndef PronkoFredkin.site (N : ℕ) (j : Fin N) (A : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  PronkoFredkin.tensor N fun i => if i = j then A else 1\n\n/-- `P_{j,j+1}`: the permutation operator exchanging the `j`th and `(j+1)`th copies\n(sites mod `N`). -/\ndef PronkoFredkin.P (N : ℕ) (j : Fin N) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  Equiv.Perm.permMatrix ℂ\n    ((Equiv.swap j (finRotate N j)).arrowCongr (Equiv.refl (Fin 2)))\n\n/-- `Π_{j,j+1} = ½(1 − P_{j,j+1})`. -/\nnoncomputable def PronkoFredkin.Pi (N : ℕ) (j : Fin N) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 - PronkoFredkin.P N j)\n\n/-- (2.2): `F_{j,j+1,j+2} = n↑_j Π_{j+1,j+2} + Π_{j,j+1} n↓_{j+2}`,\nsites mod `N`. -/\nnoncomputable def PronkoFredkin.F (N : ℕ) (j : Fin N) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  PronkoFredkin.site N j PronkoFredkin.nUp * PronkoFredkin.Pi N (finRotate N j) +\n    PronkoFredkin.Pi N j * PronkoFredkin.site N (finRotate N (finRotate N j)) PronkoFredkin.nDown\n\n/-- (2.3): `H = Σ_{j=1}^{N} F_{j,j+1,j+2}`. -/\nnoncomputable def PronkoFredkin.H (N : ℕ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  ∑ j, PronkoFredkin.F N j\n\n/-- `C = P_{1,2} ⋯ P_{N−2,N−1} P_{N−1,N}` (printed pages 3–4), the ordered\nproduct over `j = 0, …, N−2`. -/\nnoncomputable def PronkoFredkin.C (N : ℕ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  ((List.finRange N).dropLast.map (PronkoFredkin.P N)).prod\n\n/-- `σ^{r}` for `r ∈ {−1, 0, 1}` encoded as `Fin 3` by `r ↦ r + 1`:\n`0 ↦ σ^-`, `1 ↦ 1`, `2 ↦ σ^+`. -/\ndef PronkoFredkin.sigmaPow : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ\n  | 0 => PronkoFredkin.sigmaMinus\n  | 1 => 1\n  | 2 => PronkoFredkin.sigmaPlus\n\n/-- (3.1): `Σ^{ε} = Σ_{r ∈ {−1,0,1}^N, Σ r_i = ε} σ₁^{r₁} ⋯ σ_N^{r_N}`;\n`Σ^± = Sigma N (±1)`. -/\ndef PronkoFredkin.Sigma (N : ℕ) (ε : ℤ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  ∑ r ∈ (Finset.univ : Finset (Fin N → Fin 3)).filter\n      (fun r => (∑ i, (((r i : ℕ) : ℤ) - 1)) = ε),\n    PronkoFredkin.tensor N fun i => PronkoFredkin.sigmaPow (r i)\n\n/-- Pronko, §3.1 Conjecture 1 for a periodic chain with three distinct sites per local term. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 3 ≤ N → ∀ ψ : (Fin N → Fin 2) → ℂ, ψ ≠ 0 → ∀ E c : ℂ,\n    (PronkoFredkin.H N).mulVec ψ = E • ψ → (PronkoFredkin.C N).mulVec ψ = c • ψ → c ≠ 1 →\n      (PronkoFredkin.Sigma N 1).mulVec ψ = 0 ∧ (PronkoFredkin.Sigma N (-1)).mulVec ψ = 0\n",
+    "state": "preparing",
+    "target_digest": "b78195cfd65f995d8c2a8d5647cd9b694a2cdf12ec476cc31aa87fc412bbaf8b"
+  },
+  "target_id": "proposition"
+}
